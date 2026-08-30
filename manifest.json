@@ -1,0 +1,32 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/icon128.png",
+         "16": "icons/icon16.png",
+         "48": "icons/icon48.png"
+      },
+      "default_popup": "popup.html"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "css": [ "content.css" ],
+      "js": [ "content.js" ],
+      "matches": [ "https://web.whatsapp.com/*" ],
+      "run_at": "document_idle"
+   } ],
+   "description": "Quick reply templates, follow-up reminders, and contact notes inside WhatsApp Web. Built for Indian small businesses.",
+   "host_permissions": [ "https://web.whatsapp.com/*" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3nXDkk9cvNNu2tgAm9aE9MSg/DEGmjUhq2B70b/96/P0QMC42fV7s8Hym6abtWSdzjedCnFVubdX4eTwUQ+3Y9bsHO8qewfeuG23iSTZh54jvQPRNjuhryVDV0BMMkZoj9jtcFrnrl8TYRkqiF8DeKGt7MeiNCcgRsprLmW57RaJkLn9g+l++EJLTGpC0bspQpcXSCsFK2QH4+hqEM+D47yXLnbO1dBW65d/8NScUXW/PgjckGFWjvcR3av6BfL6KyK/Ca6M6HcR9IRzZDHj1PDkTUnwMOkb4LMG2MGOXTv/qpcRjIgy5jE7TSP6S7fOv7ecC0Bf91pL1ZfxVW7XXQIDAQAB",
+   "manifest_version": 3,
+   "name": "QuickWapp - WhatsApp Productivity Tool",
+   "permissions": [ "storage", "alarms", "notifications", "tabs" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.1.1"
+}

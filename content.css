@@ -1,0 +1,315 @@
+/* ============================================================
+   QuickWapp Styles
+   Everything is scoped under #quickwapp-root so it never
+   clashes with WhatsApp Web's own styles.
+   ============================================================ */
+
+#quickwapp-root, #quickwapp-root * {
+  box-sizing: border-box;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Launcher Button ---------- */
+#qw-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  cursor: pointer;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+#qw-launcher:hover {
+  transform: scale(1.08);
+}
+#qw-launcher span {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- Panel ---------- */
+#qw-panel {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  width: 340px;
+  max-height: 520px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  z-index: 999998;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#qw-panel.qw-hidden {
+  display: none;
+}
+
+.qw-panel-header {
+  background: #075E54;
+  color: white;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.qw-logo {
+  font-weight: 700;
+  font-size: 16px;
+}
+#qw-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ---------- Tabs ---------- */
+.qw-tabs {
+  display: flex;
+  border-bottom: 1px solid #e5e5e5;
+  background: #f7f7f7;
+}
+.qw-tab-btn {
+  flex: 1;
+  padding: 10px 4px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.qw-tab-btn.qw-active {
+  color: #075E54;
+  border-bottom: 2px solid #25D366;
+}
+
+.qw-tab-content {
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ---------- Inputs ---------- */
+.qw-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+.qw-input:focus {
+  border-color: #25D366;
+}
+.qw-textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  resize: vertical;
+  outline: none;
+}
+.qw-textarea:focus {
+  border-color: #25D366;
+}
+.qw-notes-textarea {
+  min-height: 160px;
+}
+
+/* ---------- Buttons ---------- */
+.qw-btn-primary {
+  width: 100%;
+  padding: 9px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.qw-btn-primary:hover {
+  background: #1faa53;
+}
+.qw-btn-secondary {
+  width: 100%;
+  padding: 9px;
+  background: #eee;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.qw-form-actions {
+  display: flex;
+  gap: 8px;
+}
+.qw-form-actions button {
+  flex: 1;
+}
+
+.qw-btn-use {
+  width: 100%;
+  padding: 7px;
+  background: #e8f5e9;
+  color: #075E54;
+  border: 1px solid #25D366;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.qw-btn-use:hover {
+  background: #25D366;
+  color: white;
+}
+
+/* ---------- Cards (templates / reminders) ---------- */
+.qw-list {
+  margin-bottom: 10px;
+}
+.qw-card {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+.qw-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.qw-card-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #075E54;
+}
+.qw-card-text {
+  font-size: 12px;
+  color: #555;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.qw-card-time {
+  font-size: 11px;
+  color: #888;
+  margin-top: 6px;
+}
+.qw-card-delete {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+.qw-card-delete:hover {
+  color: #c62828;
+}
+
+.qw-empty {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  padding: 16px 0;
+}
+
+/* ---------- Reminders specific ---------- */
+.qw-current-contact {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 8px;
+}
+.qw-quick-buttons {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.qw-pill {
+  flex: 1;
+  padding: 7px 4px;
+  background: #e8f5e9;
+  border: 1px solid #25D366;
+  color: #075E54;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qw-pill:hover {
+  background: #25D366;
+  color: white;
+}
+.qw-custom-time {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.qw-custom-time .qw-input {
+  margin-bottom: 0;
+}
+.qw-custom-time button {
+  width: auto;
+  white-space: nowrap;
+  padding: 8px 10px;
+}
+.qw-section-title {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 10px 0 8px 0;
+}
+
+/* ---------- Notes ---------- */
+.qw-saved-indicator {
+  font-size: 11px;
+  color: #25D366;
+  font-weight: 600;
+  height: 14px;
+}
+
+/* ---------- Toast ---------- */
+#qw-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #075E54;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  z-index: 9999999;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+#qw-toast.qw-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
